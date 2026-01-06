@@ -25,12 +25,15 @@ enum Command {
 mod my_module {
     use super::Command;
 
-    pub fn transformer(input: Vec<(String,Command)>) -> Vec<String> { 
-         input.into_iter().map(|(arg,cmd)| match cmd {
+    pub fn transformer(input: Vec<(String, Command)>) -> Vec<String> {
+        input
+            .into_iter()
+            .map(|(arg, cmd)| match cmd {
                 Command::Uppercase => arg.to_uppercase(),
                 Command::Trim => String::from(arg.trim()),
                 Command::Append(n) => arg + &"bar".repeat(n),
-            }).collect()
+            })
+            .collect()
     }
 }
 
@@ -40,8 +43,8 @@ fn main() {
 
 #[cfg(test)]
 mod tests {
-    use crate::my_module::transformer;
     use super::Command;
+    use crate::my_module::transformer;
 
     #[test]
     fn it_works() {
